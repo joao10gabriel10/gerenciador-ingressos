@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+
+  servidor:
+    build: ./servidor
+    container_name: servidor_ingressos
+    ports:
+      - "8080:8080"
+    networks:
+      - rede_ingressos
+
+  cliente1:
+    build: ./cliente
+    container_name: cliente_1
+    depends_on:
+      - servidor
+    environment:
+      - SERVIDOR_HOST=servidor
+      - SERVIDOR_PORTA=8080
+    networks:
+      - rede_ingressos
+
+  cliente2:
+    build: ./cliente
+    container_name: cliente_2
+    depends_on:
+      - servidor
+    environment:
+      - SERVIDOR_HOST=servidor
+      - SERVIDOR_PORTA=8080
+    networks:
+      - rede_ingressos
+
+  cliente3:
+    build: ./cliente
+    container_name: cliente_3
+    depends_on:
+      - servidor
+    environment:
+      - SERVIDOR_HOST=servidor
+      - SERVIDOR_PORTA=8080
+    networks:
+      - rede_ingressos
+
+networks:
+  rede_ingressos:
+    driver: bridge
