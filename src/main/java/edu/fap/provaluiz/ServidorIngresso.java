@@ -17,7 +17,7 @@ public class ServidorIngresso {
 
         while (true) {
             Socket clienteSocket = serverSocket.accept();
-            // Nova Thread para cada requisição
+            
             new Thread(new ClienteHandler(clienteSocket)).start();
         }
     }
@@ -51,16 +51,16 @@ public class ServidorIngresso {
             }
         }
 
-        // SEÇÃO CRÍTICA
+        
         private String tentarComprar() {
             mutex.lock();
             try {
                 if (ingressos_disponiveis > 0) {
                     ingressos_disponiveis--;
                     System.out.println("Ingresso vendido! Restam: " + ingressos_disponiveis);
-                    return "Reserva Confirmada";   // <- mensagem exata da prova
+                    return "Reserva Confirmada";   
                 } else {
-                    return "Ingressos Esgotados";  // <- mensagem exata da prova
+                    return "Ingressos Esgotados";  
                 }
             } finally {
                 mutex.unlock();
